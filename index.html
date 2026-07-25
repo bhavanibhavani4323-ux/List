@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+  <div>
+     <div id="result"></div>
+ 
+ 
+    <button onclick="mov()">Movies list</button>
+    <button onclick="addmov()">Add movies</button>
+    <button onclick="remove()">Remove movies</button>
+</div>
+
+<script>
+let Movies = ["Jana Nayagan", "Mersal", "Theri", "Ghilli"];
+
+function mov() {
+    let hp = "<h3>Movies list</h3>";
+
+    for (let i = 0; i < Movies.length; i++) {
+        hp += "<p>" + (i + 1) + ". " + Movies[i] + "</p>";
+    }
+
+    document.getElementById("result").innerHTML = hp;
+}
+function addmov(){
+  let newmovie=prompt("Enter the movie name")
+  if(newmovie)
+  {
+    Movies.push(newmovie);
+    mov();
+  }
+}
+function remove(){
+  Movies.pop();
+  mov();
+}
+</script>
+  </body>
+</html>
